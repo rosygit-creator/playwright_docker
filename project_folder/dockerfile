@@ -1,0 +1,15 @@
+// create base image for playwright to run tests in a containerized environment
+FROM mcr.microsoft.com/playwright:v1.44.0
+
+// set working directory
+WORKDIR /app
+
+//copy project files to the container
+
+COPY . .
+
+// install dependencies, this will craete a node_modules folder in the container
+RUN npm install
+
+// run tests using playwright test command
+CMD ["npx", "playwright", "test"]
