@@ -5,20 +5,21 @@ on:
     branches:
       - main
   pull_request:
-    
+
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
 
     steps:
       # 1. Download your repository code into GitHub runner
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Build Docker image (playwright-tests) using Dockerfile in root
+      # 2. Build Docker image (playwright-tests) using Dockerfile in project_folder
       - name: Build Docker image
-        run: docker build -t playwright-tests .
+        run: docker build -t playwright-tests ./project_folder
 
       # 3. Run Playwright tests inside container and then delete the container after tests are completed
       - name: Run Playwright tests
