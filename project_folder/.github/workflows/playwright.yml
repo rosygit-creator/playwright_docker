@@ -1,0 +1,35 @@
+name: Playwright Docker Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download your repository code into GitHub runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Build Docker image (playwright-tests) using Dockerfile in root
+      - name: Build Docker image
+        run: docker build -t playwright-tests .
+
+      # 3. Run Playwright tests inside container and then delete the container after tests are completed
+      - name: Run Playwright tests
+        run: docker run --rm playwright-tests
+
+
+# docker build -t playwright-tests . will create playwright-tests:latest
+#which will contain below
+# Microsoft Playwright image
+#         +
+#         |
+#         +-- package.json
+#         +-- node_modules
+#         +-- tests
+#         +-- playwright.config.ts
