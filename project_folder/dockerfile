@@ -4,11 +4,11 @@ FROM mcr.microsoft.com/playwright:v1.60.0-jammy
 # set working directory
 WORKDIR /app
 
+# install dependencies, this will create a node_modules folder in the container
+RUN npm install && ls -la node_modules/@playwright
+
 # copy project files to the container
 COPY . .
-
-# install dependencies, this will create a node_modules folder in the container
-RUN npm install
 
 # run tests using playwright test command
 CMD ["npx", "playwright", "test"]
