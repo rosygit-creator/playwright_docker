@@ -13,5 +13,8 @@ RUN npm ci && ls -la node_modules/@playwright
 # copy project files to the container
 COPY . .
 
+RUN ls -la
+RUN ls -la tests
+
 # run tests using playwright test command
 CMD ["npx", "playwright", "test"]
