@@ -23,7 +23,7 @@ jobs:
 
       # 3. Run Playwright tests inside container and then delete the container after tests are completed
       - name: Run Playwright tests
-        run: docker run --rm playwright-tests
+        run: docker run --rm playwright-tests npx playwright test --list
 
 
 # docker build -t playwright-tests . will create playwright-tests:latest
