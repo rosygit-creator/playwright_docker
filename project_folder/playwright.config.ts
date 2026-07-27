@@ -54,70 +54,21 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    // works
-    // {
-    //   name:'setup',
-    //   // testMatch:/.*\.setup\.ts/,
-    //   testMatch:['global.setup.ts'],
-    //   use: { ...devices['Desktop Chrome'], storageState: undefined },
-    //   teardown:'teardown',
-    // },
-
-// Teardown project -works
-    // {
-    //   name: 'teardown',
-    //   testMatch: ['global.teardown.ts'], // Run the teardown file
-    // },
+    
     
     // works
-    // {
-    //   name: 'chromium',
+    {
+      name: 'chromium',
     
-    //   use: { ...devices['Desktop Chrome'], storageState: 'tests/.auth/user.json' },
-    //   dependencies:['setup'],
-    // },
+     use: {
+    // Tells Playwright to launch your local Google Chrome app directly
+    channel: 'chrome',
+    video: 'off',  
+  },
+    }
 
+  
 
-
-    // works
-    
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
-
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
-  ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
-
+  ]
 
 });
