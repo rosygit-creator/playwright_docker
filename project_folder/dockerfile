@@ -1,5 +1,5 @@
 # create base image for playwright to run tests in a containerized environment
-FROM mcr.microsoft.com/playwright:v1.60.0-jammy
+FROM mcr.microsoft.com/playwright:v1.62.0-jammy
 
 # set working directory
 WORKDIR /app
