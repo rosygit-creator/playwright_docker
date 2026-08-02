@@ -21,9 +21,17 @@ jobs:
       - name: Build Docker image
         run: docker build -t playwright-tests ./project_folder
 
-      # 3. Run Playwright tests inside container and then delete the container after tests are completed
+      # 3. Run Playwright tests inside container. delete the report before doing a new run, delete conatiner also after run
       - name: Run Playwright tests
-        run: docker run --rm playwright-tests npx playwright test --list
+        run: |
+          rm -rf project_folder/playwright-report
+
+          docker run --rm \
+          -v "${{ github.workspace }}/project_folder/playwright-report:/app/playwright-report" \
+          playwright-tests \
+          npx playwright test
+
+      
 
 
 # docker build -t playwright-tests . will create playwright-tests:latest
