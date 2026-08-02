@@ -31,8 +31,10 @@ jobs:
           playwright-tests \
           npx playwright test
       
-      #4 Upload PL report as artifact. 
-      #After #3 since container is deleted after run, so report is also deleted
+      #4. Upload Playwright report as a GitHub Actions artifact.
+      # The report is preserved on the runner through the Docker volume mount,
+      # even though the Docker container is deleted with --rm
+      
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
