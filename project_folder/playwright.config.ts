@@ -59,7 +59,7 @@ export default defineConfig({
     
      use: {
     // Tells Playwright to launch your local Google Chrome app directly
-    channel: 'chrome',
+    // channel: 'chrome', # enable on local machine, not on CI
     video: 'off',  
   },
     }
