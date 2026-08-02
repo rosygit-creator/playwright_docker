@@ -30,7 +30,15 @@ jobs:
           -v "${{ github.workspace }}/project_folder/playwright-report:/app/playwright-report" \
           playwright-tests \
           npx playwright test
-
+      
+      #4 Upload PL report as artifact. 
+      #After #3 since container is deleted after run, so report is also deleted
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: project_folder/playwright-report/
       
 
 
