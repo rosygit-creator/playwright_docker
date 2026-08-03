@@ -34,14 +34,47 @@ jobs:
       #4. Upload Playwright report as a GitHub Actions artifact.
       # The report is preserved on the runner through the Docker volume mount,
       # even though the Docker container is deleted with --rm
-      
+      # this will publish the report in artifacts in github: https://github.com/rosygit-creator/playwright_docker/pull/1/checks
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: project_folder/playwright-report/
-      
+
+  #5 deploy job 
+  # Downloads the report artifact from your test job.
+  # Uploads it as a GitHub Pages artifact.
+  # Deploys it to GitHub Pages.
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+
+      - name: Download Playwright report
+        uses: actions/download-artifact@v4
+        with:
+          name: playwright-report
+          path: project_folder/playwright-report
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload report to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: project_folder/playwright-report
+
+      - name: Deploy report to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
 
 # docker build -t playwright-tests . will create playwright-tests:latest
